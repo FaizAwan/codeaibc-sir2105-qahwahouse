@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QahwaHouse — Arabic Coffee House, Jeddah</title>
+<meta name="description" content="QahwaHouse Jeddah: Saudi qahwa poured from the dallah — light cardamom, classic and saffron roasts, Sukkari dates, maamoul and a quiet majlis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="nav">
+  <a class="brand" href="#top">QAHWA<em>house</em><span class="brand-ar" lang="ar">قهوة</span></a>
+  <nav id="nav-links">
+    <a href="#builder">Qahwa Builder</a>
+    <a href="#menu">Menu</a>
+    <a href="#majlis">Majlis</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="cart-btn" aria-label="Open your tray">Tray <span id="cart-badge">0</span></button>
+    <button id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<div class="hero-pin" id="top">
+  <section class="hero" id="hero">
+    <img class="hero-img" id="hero-img" src="assets/hero.jpg" alt="Arabic coffee poured from a brass dallah into a finjan cup">
+    <div class="hero-shade" id="hero-shade"></div>
+    <div class="hero-text" id="hero-text">
+      <p class="eyebrow">Jeddah &middot; Al-Balad &middot; Est. 2014</p>
+      <p class="hero-ar" lang="ar">أهلاً وسهلاً</p>
+      <h1>POURED SLOW,<br><em>welcomed warm.</em></h1>
+      <p class="hero-sub">Saudi qahwa from the dallah, Sukkari dates on brass, and a majlis that never hurries you.</p>
+      <div class="hero-btns">
+        <a href="#builder" class="btn gold">Build your qahwa</a>
+        <a href="#visit" class="btn ghost">Reserve the majlis</a>
+      </div>
+    </div>
+    <div class="hero-meta" id="hero-meta"><span>Daily 7:00 – 23:00</span><span>Three roasts</span><span>Demo prices in SAR</span></div>
+  </section>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Light cardamom</span><i>&#9670;</i><span>Saffron roast</span><i>&#9670;</i><span>Sukkari dates</span><i>&#9670;</i><span lang="ar">قهوة عربية</span><i>&#9670;</i><span>Fresh maamoul</span><i>&#9670;</i>
+  <span>Light cardamom</span><i>&#9670;</i><span>Saffron roast</span><i>&#9670;</i><span>Sukkari dates</span><i>&#9670;</i><span lang="ar">قهوة عربية</span><i>&#9670;</i><span>Fresh maamoul</span><i>&#9670;</i>
+</div></div>
+
+<section class="builder" id="builder">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Qahwa Builder &middot; <span lang="ar">اصنع قهوتك</span></p>
+    <h2>YOUR DALLAH, <em>your way.</em></h2>
+    <p>Choose a roast, a serving, and something sweet beside it. The total updates as you build.</p>
+  </div>
+  <div class="builder-grid">
+    <div class="builder-left">
+      <h3 class="step-label"><span>01</span> Choose your roast</h3>
+      <div class="option-grid" id="roast-options">
+        <button class="option roast active" data-roast="light" aria-pressed="true">
+          <img src="assets/cardamom.jpg" alt="Coffee beans with green cardamom pods" loading="lazy">
+          <strong>Light Cardamom</strong><small>Golden, fragrant, the Hejazi way</small><b>SAR 18 / cup</b>
+        </button>
+        <button class="option roast" data-roast="classic" aria-pressed="false">
+          <img src="assets/finjan.jpg" alt="Qahwa poured into a small finjan cup" loading="lazy">
+          <strong>Classic</strong><small>Deeper roast, gentle spice</small><b>SAR 16 / cup</b>
+        </button>
+        <button class="option roast" data-roast="saffron" aria-pressed="false">
+          <img src="assets/saffron.jpg" alt="Red saffron threads in a small bowl" loading="lazy">
+          <strong>Saffron</strong><small>Our signature, finished with saffron</small><b>SAR 24 / cup</b>
+        </button>
+      </div>
+
+      <h3 class="step-label"><span>02</span> Choose your serving</h3>
+      <div class="option-grid sizes" id="size-options">
+        <button class="option size active" data-size="cup" aria-pressed="true">
+          <strong>Finjan Cup</strong><small>One guest, poured at the table</small><b id="price-cup">SAR 18</b>
+        </button>
+        <button class="option size" data-size="small" aria-pressed="false">
+          <strong>Dallah — Small</strong><small>About 4 finjans, for the table</small><b id="price-small">SAR 54</b>
+        </button>
+        <button class="option size" data-size="large" aria-pressed="false">
+          <strong>Dallah — Large</strong><small>About 8 finjans, for the majlis</small><b id="price-large">SAR 99</b>
+        </button>
+      </div>
+
+      <h3 class="step-label"><span>03</span> How many?</h3>
+      <div class="qty-row">
+        <span id="qty-label">Cups</span>
+        <div class="stepper">
+          <button id="qty-minus" aria-label="One less">&minus;</button>
+          <strong id="qty-val">2</strong>
+          <button id="qty-plus" aria-label="One more">+</button>
+        </div>
+        <small id="serves-note">Serves about 2 guests</small>
+      </div>
+
+      <h3 class="step-label"><span>04</span> Something sweet beside it</h3>
+      <div class="extras" id="extras">
+        <div class="extra">
+          <img src="assets/dates.jpg" alt="Bowl of Sukkari dates on a brass tray" loading="lazy">
+          <div><strong>Sukkari Dates</strong><small>Brass bowl, Qassim harvest</small><b>SAR 22</b></div>
+          <div class="stepper small">
+            <button class="extra-minus" data-extra="dates" aria-label="Fewer date bowls">&minus;</button>
+            <strong id="extra-dates-val">0</strong>
+            <button class="extra-plus" data-extra="dates" aria-label="More date bowls">+</button>
+          </div>
+        </div>
+        <div class="extra">
+          <img src="assets/maamoul.jpg" alt="Date-filled maamoul cookies on a plate" loading="lazy">
+          <div><strong>Maamoul</strong><small>Four pieces, baked this morning</small><b>SAR 18</b></div>
+          <div class="stepper small">
+            <button class="extra-minus" data-extra="maamoul" aria-label="Fewer maamoul plates">&minus;</button>
+            <strong id="extra-maamoul-val">0</strong>
+            <button class="extra-plus" data-extra="maamoul" aria-label="More maamoul plates">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="summary-panel reveal">
+      <p class="summary-ar" lang="ar">بالعافية</p>
+      <h3>Your order</h3>
+      <ul id="builder-summary"></ul>
+      <div class="summary-row"><span>Total</span><strong id="builder-total">SAR 36</strong></div>
+      <p id="builder-helper">A quiet cup for two. Add dates and it becomes a welcome.</p>
+      <a id="builder-order" class="btn gold full" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <small class="demo-note">Demo prices in SAR — the house confirms your order on WhatsApp.</small>
+    </aside>
+  </div>
+</section>
+
+<section class="menu-sec" id="menu">
+  <div class="sec-head row reveal">
+    <div>
+      <p class="eyebrow">The Menu &middot; <span lang="ar">القائمة</span></p>
+      <h2>FROM THE <em>brass tray</em></h2>
+    </div>
+    <div class="rail-btns">
+      <button id="rail-prev" aria-label="Previous items">&larr;</button>
+      <button id="rail-next" aria-label="Next items">&rarr;</button>
+    </div>
+  </div>
+  <div class="rail" id="rail"></div>
+  <p class="rail-hint">Drag, or use the arrows &middot; demo prices in SAR</p>
+</section>
+
+<section class="story" id="majlis">
+  <div class="story-img reveal"><img src="assets/majlis.jpg" alt="The QahwaHouse majlis with carved sofas and lanterns" loading="lazy"></div>
+  <div class="story-text reveal">
+    <p class="eyebrow">The Majlis &middot; <span lang="ar">المجلس</span></p>
+    <h2>SIT LOW.<br><em>Stay long.</em></h2>
+    <p>QahwaHouse began as one dallah and four cushions off a Jeddah side street. The room grew; the ritual did not. Coffee is still poured a finjan at a time, and the cup is refilled until you shake it gently to say enough.</p>
+    <p>Dates arrive before the coffee, as they should. Nothing here is rushed, and nobody is hurried out.</p>
+    <div class="stats">
+      <div><strong>3</strong><span>house roasts</span></div>
+      <div><strong>11</strong><span>years in Jeddah</span></div>
+      <div><strong>1</strong><span>rule — dates first</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <figure class="reveal"><img src="assets/tray.jpg" alt="Full Arabic coffee service on an ornate tray" loading="lazy"><figcaption>The full service</figcaption></figure>
+  <figure class="reveal"><img src="assets/darkcup.jpg" alt="A dark roast cup in moody light" loading="lazy"><figcaption>The dark roast</figcaption></figure>
+  <figure class="reveal"><img src="assets/baklava.jpg" alt="Pistachio baklava on a plate" loading="lazy"><figcaption>Pistachio baklava</figcaption></figure>
+</section>
+
+<section class="visit" id="visit">
+  <img class="visit-bg" src="assets/majlis.jpg" alt="" loading="lazy">
+  <div class="visit-shade"></div>
+  <div class="visit-inner">
+    <div class="visit-text reveal">
+      <p class="eyebrow">Visit &middot; <span lang="ar">زورونا</span></p>
+      <h2>RESERVE <em>the majlis.</em></h2>
+      <p>Al-Balad, Jeddah &middot; Daily 7:00 – 23:00. Tell us when, and the dallah will be warm when you arrive.</p>
+    </div>
+    <form class="visit-form reveal" id="visit-form">
+      <label>Your name<input id="v-name" type="text" placeholder="e.g. Abu Fahad" autocomplete="name"></label>
+      <label>Date<input id="v-date" type="date"></label>
+      <label>Guests
+        <span class="stepper small">
+          <button type="button" id="v-minus" aria-label="Fewer guests">&minus;</button>
+          <strong id="v-guests">4</strong>
+          <button type="button" id="v-plus" aria-label="More guests">+</button>
+        </span>
+      </label>
+      <p id="visit-summary">4 guests — a small dallah will do nicely.</p>
+      <button type="submit" class="btn gold full">Send reservation on WhatsApp</button>
+      <small class="demo-note">The house confirms every reservation personally.</small>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-ar" lang="ar">قهوة هاوس</p>
+  <p class="footer-big">QAHWA<em>house</em></p>
+  <div class="footer-grid">
+    <div><h4>Visit</h4><p>Al-Balad, Jeddah<br>Daily 7:00 – 23:00</p></div>
+    <div><h4>Order</h4><p><a href="https://wa.me/923012481127" target="_blank" rel="noopener">WhatsApp +92 301 2481127</a><br><a href="mailto:aibcsuleman2105@gmail.com">aibcsuleman2105@gmail.com</a></p></div>
+    <div><h4>House rules</h4><p>Dates before coffee.<br>Refills until you shake the cup.</p></div>
+  </div>
+  <p class="footer-note">QahwaHouse is a demo website. All prices shown are demo prices in SAR.</p>
+</footer>
+
+<div id="drawer-overlay"></div>
+<aside id="drawer" aria-label="Your tray">
+  <div class="drawer-head">
+    <h3>Your tray <span lang="ar">صينيتك</span></h3>
+    <button id="drawer-close" aria-label="Close tray">&times;</button>
+  </div>
+  <div id="drawer-items"></div>
+  <p id="drawer-empty">Your tray is empty. Add something from the brass tray menu.</p>
+  <div class="drawer-foot">
+    <div class="summary-row"><span>Total</span><strong id="drawer-total">SAR 0</strong></div>
+    <a id="drawer-order" class="btn gold full" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <small class="demo-note">Demo prices in SAR — the house confirms on WhatsApp.</small>
+  </div>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
